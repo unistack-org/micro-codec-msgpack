@@ -31,8 +31,6 @@ func (c *msgpackCodec) Marshal(v interface{}, opts ...codec.Option) ([]byte, err
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	case codec.RawMessage:
@@ -66,9 +64,6 @@ func (c *msgpackCodec) Unmarshal(b []byte, v interface{}, opts ...codec.Option) 
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = b
-		return nil
 	case *pb.Frame:
 		m.Data = b
 		return nil
